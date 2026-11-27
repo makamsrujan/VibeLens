@@ -1,0 +1,60 @@
+{
+  "verification": "Real local inference on three constructed smoke sentences; not a held-out accuracy evaluation",
+  "environment": "macOS ARM64; Python 3.11.15; CPU; torch 2.9.1; transformers 4.57.1",
+  "model_load": {
+    "model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+    "resolved_revision": "3216a57f2a0d9c45a2e6c20157c20c49fb4bf9c7",
+    "load_seconds": 62.87590104099945
+  },
+  "inference": {
+    "predictions": {
+      "0": {
+        "status": "classified",
+        "label": "positive",
+        "scores": {
+          "negative": 0.00455089658498764,
+          "neutral": 0.00833328627049923,
+          "positive": 0.9871158003807068
+        },
+        "normalized": "I really love this amazing performance!",
+        "language": "en",
+        "reason": "",
+        "model_id": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "revision": "3216a57f2a0d9c45a2e6c20157c20c49fb4bf9c7",
+        "inference_ms": 12.72773634021481
+      },
+      "1": {
+        "status": "classified",
+        "label": "negative",
+        "scores": {
+          "negative": 0.9328700304031372,
+          "neutral": 0.05846618115901947,
+          "positive": 0.008663742803037167
+        },
+        "normalized": "I am very disappointed with this terrible result.",
+        "language": "en",
+        "reason": "",
+        "model_id": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "revision": "3216a57f2a0d9c45a2e6c20157c20c49fb4bf9c7",
+        "inference_ms": 12.72773634021481
+      },
+      "2": {
+        "status": "classified",
+        "label": "neutral",
+        "scores": {
+          "negative": 0.005779706407338381,
+          "neutral": 0.9253997206687927,
+          "positive": 0.06882059574127197
+        },
+        "normalized": "The broadcast starts at seven this evening.",
+        "language": "en",
+        "reason": "",
+        "model_id": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "revision": "3216a57f2a0d9c45a2e6c20157c20c49fb4bf9c7",
+        "inference_ms": 12.72773634021481
+      }
+    },
+    "seconds": 0.2236054579843767,
+    "messages_per_second": 13.416488251416519
+  }
+}

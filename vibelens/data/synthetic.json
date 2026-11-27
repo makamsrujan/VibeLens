@@ -1,0 +1,718 @@
+{
+  "title": "Synthetic · Campus launch rehearsal",
+  "notice": "Invented text and fixture scores. Never collected from YouTube. Not evaluation evidence.",
+  "start": "2026-01-15T12:00:00+00:00",
+  "end": "2026-01-15T12:07:00+00:00",
+  "markers": [
+    {
+      "label": "Synthetic announcement",
+      "at": "2026-01-15T12:04:00+00:00"
+    }
+  ],
+  "messages": [
+    {
+      "id": "synthetic-000",
+      "text": "This is such a wonderful performance!",
+      "published_at": "2026-01-15T12:00:00+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "classified",
+        "label": "positive",
+        "scores": {
+          "negative": 0.075,
+          "neutral": 0.075,
+          "positive": 0.85
+        },
+        "normalized": "This is such a wonderful performance!",
+        "language": "en",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-001",
+      "text": "I really love this new design!",
+      "published_at": "2026-01-15T12:00:08+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "classified",
+        "label": "positive",
+        "scores": {
+          "negative": 0.075,
+          "neutral": 0.075,
+          "positive": 0.85
+        },
+        "normalized": "I really love this new design!",
+        "language": "en",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-002",
+      "text": "The next session begins at noon.",
+      "published_at": "2026-01-15T12:00:16+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "classified",
+        "label": "neutral",
+        "scores": {
+          "negative": 0.075,
+          "neutral": 0.85,
+          "positive": 0.075
+        },
+        "normalized": "The next session begins at noon.",
+        "language": "en",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-003",
+      "text": "This is a very disappointing result.",
+      "published_at": "2026-01-15T12:00:24+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "classified",
+        "label": "negative",
+        "scores": {
+          "negative": 0.85,
+          "neutral": 0.075,
+          "positive": 0.075
+        },
+        "normalized": "This is a very disappointing result.",
+        "language": "en",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-004",
+      "text": "यह बहुत अच्छा है",
+      "published_at": "2026-01-15T12:00:32+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "unsupported",
+        "label": null,
+        "scores": {},
+        "normalized": "यह बहुत अच्छा है",
+        "language": "undetermined",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-005",
+      "text": "The camera is on the stage.",
+      "published_at": "2026-01-15T12:00:40+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "classified",
+        "label": "neutral",
+        "scores": {
+          "negative": 0.075,
+          "neutral": 0.85,
+          "positive": 0.075
+        },
+        "normalized": "The camera is on the stage.",
+        "language": "en",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-006",
+      "text": "What an amazing show this is!",
+      "published_at": "2026-01-15T12:00:48+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "classified",
+        "label": "positive",
+        "scores": {
+          "negative": 0.075,
+          "neutral": 0.075,
+          "positive": 0.85
+        },
+        "normalized": "What an amazing show this is!",
+        "language": "en",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-007",
+      "text": "I am waiting for the next segment.",
+      "published_at": "2026-01-15T12:00:56+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "classified",
+        "label": "neutral",
+        "scores": {
+          "negative": 0.075,
+          "neutral": 0.85,
+          "positive": 0.075
+        },
+        "normalized": "I am waiting for the next segment.",
+        "language": "en",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-008",
+      "text": "The sound quality is really terrible.",
+      "published_at": "2026-01-15T12:01:04+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "classified",
+        "label": "negative",
+        "scores": {
+          "negative": 0.85,
+          "neutral": 0.075,
+          "positive": 0.075
+        },
+        "normalized": "The sound quality is really terrible.",
+        "language": "en",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-009",
+      "text": "This is such a wonderful performance!",
+      "published_at": "2026-01-15T12:01:12+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "classified",
+        "label": "positive",
+        "scores": {
+          "negative": 0.075,
+          "neutral": 0.075,
+          "positive": 0.85
+        },
+        "normalized": "This is such a wonderful performance!",
+        "language": "en",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-010",
+      "text": "I really love this new design!",
+      "published_at": "2026-01-15T12:01:20+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "classified",
+        "label": "positive",
+        "scores": {
+          "negative": 0.075,
+          "neutral": 0.075,
+          "positive": 0.85
+        },
+        "normalized": "I really love this new design!",
+        "language": "en",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-011",
+      "text": "The next session begins at noon.",
+      "published_at": "2026-01-15T12:01:28+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "classified",
+        "label": "neutral",
+        "scores": {
+          "negative": 0.075,
+          "neutral": 0.85,
+          "positive": 0.075
+        },
+        "normalized": "The next session begins at noon.",
+        "language": "en",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-012",
+      "text": "Super guru chennagide",
+      "published_at": "2026-01-15T12:01:36+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "unsupported",
+        "label": null,
+        "scores": {},
+        "normalized": "Super guru chennagide",
+        "language": "undetermined",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-013",
+      "text": "I am not happy with this change.",
+      "published_at": "2026-01-15T12:01:44+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "classified",
+        "label": "negative",
+        "scores": {
+          "negative": 0.85,
+          "neutral": 0.075,
+          "positive": 0.075
+        },
+        "normalized": "I am not happy with this change.",
+        "language": "en",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-014",
+      "text": "The camera is on the stage.",
+      "published_at": "2026-01-15T12:01:52+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "classified",
+        "label": "neutral",
+        "scores": {
+          "negative": 0.075,
+          "neutral": 0.85,
+          "positive": 0.075
+        },
+        "normalized": "The camera is on the stage.",
+        "language": "en",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-015",
+      "text": "What an amazing show this is!",
+      "published_at": "2026-01-15T12:03:00+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "classified",
+        "label": "positive",
+        "scores": {
+          "negative": 0.075,
+          "neutral": 0.075,
+          "positive": 0.85
+        },
+        "normalized": "What an amazing show this is!",
+        "language": "en",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-016",
+      "text": "I am waiting for the next segment.",
+      "published_at": "2026-01-15T12:03:08+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "classified",
+        "label": "neutral",
+        "scores": {
+          "negative": 0.075,
+          "neutral": 0.85,
+          "positive": 0.075
+        },
+        "normalized": "I am waiting for the next segment.",
+        "language": "en",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-017",
+      "text": "yeah",
+      "published_at": "2026-01-15T12:03:16+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "unsupported",
+        "label": null,
+        "scores": {},
+        "normalized": "yeah",
+        "language": "undetermined",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-018",
+      "text": "This is such a wonderful performance!",
+      "published_at": "2026-01-15T12:03:24+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "classified",
+        "label": "positive",
+        "scores": {
+          "negative": 0.075,
+          "neutral": 0.075,
+          "positive": 0.85
+        },
+        "normalized": "This is such a wonderful performance!",
+        "language": "en",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-019",
+      "text": "I really love this new design!",
+      "published_at": "2026-01-15T12:03:32+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "classified",
+        "label": "positive",
+        "scores": {
+          "negative": 0.075,
+          "neutral": 0.075,
+          "positive": 0.85
+        },
+        "normalized": "I really love this new design!",
+        "language": "en",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-020",
+      "text": "The next session begins at noon.",
+      "published_at": "2026-01-15T12:03:40+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "classified",
+        "label": "neutral",
+        "scores": {
+          "negative": 0.075,
+          "neutral": 0.85,
+          "positive": 0.075
+        },
+        "normalized": "The next session begins at noon.",
+        "language": "en",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-021",
+      "text": "This is a very disappointing result.",
+      "published_at": "2026-01-15T12:03:48+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "classified",
+        "label": "negative",
+        "scores": {
+          "negative": 0.85,
+          "neutral": 0.075,
+          "positive": 0.075
+        },
+        "normalized": "This is a very disappointing result.",
+        "language": "en",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-022",
+      "text": "I am not happy with this change.",
+      "published_at": "2026-01-15T12:03:56+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "classified",
+        "label": "negative",
+        "scores": {
+          "negative": 0.85,
+          "neutral": 0.075,
+          "positive": 0.075
+        },
+        "normalized": "I am not happy with this change.",
+        "language": "en",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-023",
+      "text": "Well, that was something I guess.",
+      "published_at": "2026-01-15T12:04:04+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "uncertain",
+        "label": "neutral",
+        "scores": {
+          "negative": 0.3,
+          "neutral": 0.4,
+          "positive": 0.3
+        },
+        "normalized": "Well, that was something I guess.",
+        "language": "en",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-024",
+      "text": "What an amazing show this is!",
+      "published_at": "2026-01-15T12:04:12+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "classified",
+        "label": "positive",
+        "scores": {
+          "negative": 0.075,
+          "neutral": 0.075,
+          "positive": 0.85
+        },
+        "normalized": "What an amazing show this is!",
+        "language": "en",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-025",
+      "text": "I am waiting for the next segment.",
+      "published_at": "2026-01-15T12:04:20+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "classified",
+        "label": "neutral",
+        "scores": {
+          "negative": 0.075,
+          "neutral": 0.85,
+          "positive": 0.075
+        },
+        "normalized": "I am waiting for the next segment.",
+        "language": "en",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-026",
+      "text": "The sound quality is really terrible.",
+      "published_at": "2026-01-15T12:04:28+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "classified",
+        "label": "negative",
+        "scores": {
+          "negative": 0.85,
+          "neutral": 0.075,
+          "positive": 0.075
+        },
+        "normalized": "The sound quality is really terrible.",
+        "language": "en",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-027",
+      "text": "This is such a wonderful performance!",
+      "published_at": "2026-01-15T12:04:36+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "classified",
+        "label": "positive",
+        "scores": {
+          "negative": 0.075,
+          "neutral": 0.075,
+          "positive": 0.85
+        },
+        "normalized": "This is such a wonderful performance!",
+        "language": "en",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-028",
+      "text": "I really love this new design!",
+      "published_at": "2026-01-15T12:04:44+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "classified",
+        "label": "positive",
+        "scores": {
+          "negative": 0.075,
+          "neutral": 0.075,
+          "positive": 0.85
+        },
+        "normalized": "I really love this new design!",
+        "language": "en",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-029",
+      "text": "",
+      "published_at": "2026-01-15T12:04:52+00:00",
+      "kind": "newSponsorEvent",
+      "fixture": {
+        "status": "non_text",
+        "label": null,
+        "scores": {},
+        "normalized": "",
+        "language": "undetermined",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-030",
+      "text": "This is a very disappointing result.",
+      "published_at": "2026-01-15T12:05:00+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "classified",
+        "label": "negative",
+        "scores": {
+          "negative": 0.85,
+          "neutral": 0.075,
+          "positive": 0.075
+        },
+        "normalized": "This is a very disappointing result.",
+        "language": "en",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-031",
+      "text": "I am not happy with this change.",
+      "published_at": "2026-01-15T12:05:08+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "classified",
+        "label": "negative",
+        "scores": {
+          "negative": 0.85,
+          "neutral": 0.075,
+          "positive": 0.075
+        },
+        "normalized": "I am not happy with this change.",
+        "language": "en",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-032",
+      "text": "The camera is on the stage.",
+      "published_at": "2026-01-15T12:05:16+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "classified",
+        "label": "neutral",
+        "scores": {
+          "negative": 0.075,
+          "neutral": 0.85,
+          "positive": 0.075
+        },
+        "normalized": "The camera is on the stage.",
+        "language": "en",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-033",
+      "text": "What an amazing show this is!",
+      "published_at": "2026-01-15T12:05:24+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "classified",
+        "label": "positive",
+        "scores": {
+          "negative": 0.075,
+          "neutral": 0.075,
+          "positive": 0.85
+        },
+        "normalized": "What an amazing show this is!",
+        "language": "en",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-034",
+      "text": "I am waiting for the next segment.",
+      "published_at": "2026-01-15T12:05:32+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "classified",
+        "label": "neutral",
+        "scores": {
+          "negative": 0.075,
+          "neutral": 0.85,
+          "positive": 0.075
+        },
+        "normalized": "I am waiting for the next segment.",
+        "language": "en",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    },
+    {
+      "id": "synthetic-035",
+      "text": "The sound quality is really terrible.",
+      "published_at": "2026-01-15T12:05:40+00:00",
+      "kind": "textMessageEvent",
+      "fixture": {
+        "status": "classified",
+        "label": "negative",
+        "scores": {
+          "negative": 0.85,
+          "neutral": 0.075,
+          "positive": 0.075
+        },
+        "normalized": "The sound quality is really terrible.",
+        "language": "en",
+        "model_id": "synthetic-fixture",
+        "revision": "fixture-v1",
+        "reason": "Handwritten synthetic demonstration result; not model inference"
+      }
+    }
+  ]
+}

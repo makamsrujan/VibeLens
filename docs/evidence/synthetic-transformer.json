@@ -1,0 +1,58 @@
+{
+  "verification": "Synthetic inputs with actual local transformer inference, observed in browser; not live YouTube data or accuracy evaluation",
+  "environment": {
+    "python": "3.11.15",
+    "platform": "macOS-26.7.2-arm64-arm-64bit"
+  },
+  "session": {
+    "id": "674690e40524492184d41a0749e0357f",
+    "mode": "synthetic",
+    "title": "Synthetic \u00b7 Campus launch rehearsal",
+    "video_id": null,
+    "source_id": null,
+    "source_mode": null,
+    "state": "completed",
+    "connection": "disconnected",
+    "detail": "",
+    "started_at": "2026-11-27T13:02:15.445127+00:00",
+    "ended_at": "2026-11-27T13:02:57.532093+00:00",
+    "cursor": "2026-01-15T12:07:00.000000+00:00",
+    "checkpoint": null,
+    "last_response": "2026-11-27T13:02:49.458713+00:00",
+    "model_id": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+    "revision": "3216a57f2a0d9c45a2e6c20157c20c49fb4bf9c7",
+    "settings": "{\"speed\": 10, \"analysis\": \"transformer\"}"
+  },
+  "message_count": 36,
+  "statuses": {
+    "classified": 27,
+    "unsupported": 3,
+    "uncertain": 5,
+    "non_text": 1
+  },
+  "overview": {
+    "eligible": 27,
+    "counts": {
+      "negative": 9,
+      "neutral": 6,
+      "positive": 12
+    },
+    "percentages": {
+      "negative": 33.33333333333333,
+      "neutral": 22.22222222222222,
+      "positive": 44.44444444444444
+    },
+    "excluded": {
+      "uncertain": 5,
+      "unsupported": 3,
+      "non_text": 1,
+      "failed": 0,
+      "skipped": 0,
+      "pending": 0
+    }
+  },
+  "inference_messages": 32,
+  "inference_only_messages_per_second": 48.144499485220614,
+  "median_receipt_to_result_seconds": 0.031985342502593994,
+  "no_duplicate_message_ids": true
+}

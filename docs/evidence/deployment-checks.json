@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-27",
+  "default_suite": "62 passed, 2 skipped",
+  "separate_real_cached_model_test": "1 passed, 1 deselected",
+  "lint": "passed",
+  "linux_cpu_dependency_resolution": {
+    "platform": "x86_64-unknown-linux-gnu",
+    "python": "3.11",
+    "torch": "2.9.1+cpu",
+    "nvidia_dependencies": false,
+    "runtime_execution": false
+  },
+  "fresh_source_copy": {
+    "platform": "macOS ARM64",
+    "python": "3.11.15",
+    "new_venv_and_install": "passed",
+    "repeat_setup": "passed",
+    "fixture_start_stop": "passed",
+    "fixture_mode_downloaded_weights": false,
+    "launcher_server_health": "ok",
+    "temporary_server_stopped": true
+  },
+  "cloud_access_tests": "Fail closed without password; reject incorrect password; allow correct password; sign out; no SQLite before authentication",
+  "cloud_deployment_performed": false,
+  "live_youtube_verification_performed": false,
+  "weights_or_credentials_in_upload_archive": false
+}

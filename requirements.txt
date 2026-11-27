@@ -1,0 +1,7 @@
+# Streamlit Community Cloud: use Python 3.11 in Advanced settings.
+# Other dependencies come from the pinned project metadata (no dev tools).
+# Require CPU PyTorch on Linux; ==2.9.1 in pyproject accepts its +cpu build.
+# Discover only torch wheels here; resolve other packages from PyPI.
+--find-links https://download.pytorch.org/whl/cpu/torch/
+torch==2.9.1+cpu ; sys_platform == "linux"
+.
