@@ -44,7 +44,9 @@ def video_id(value):
 
 def rest_error(response):
     try:
-        reason = response.json()["error"]["errors"][0]["reason"]
+        error = response.json()["error"]["errors"][0]
+        reason = error["reason"]
+        reason = f"{reason}: {error.get('message', '')} (location: {error.get('location', 'unspecified')})"
     except (ValueError, KeyError, IndexError, TypeError):
         reason = f"http_{response.status_code}"
     # Never include URLs, response bodies, or exception strings containing credentials.

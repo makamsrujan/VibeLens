@@ -10,6 +10,7 @@ load_dotenv()
 import streamlit as st
 from streamlit.errors import StreamlitSecretNotFoundError
 from vibelens.config import configure
+from vibelens.youtube import YouTubeError
 
 try:
     cloud_mode = configure(st.secrets)
@@ -93,7 +94,7 @@ with st.sidebar:
                 sid = manager.start_live(value, transport) if mode == "YouTube live" else manager.start_synthetic(speed, real_model)
             st.session_state.selected = sid
             st.rerun()
-        except (ValueError, RuntimeError) as exc:
+        except (ValueError, RuntimeError, YouTubeError) as exc:
             st.error(str(exc))
         except Exception:
             st.error("Unable to start. Check model download/memory, YouTube credentials, active-chat availability, and network access. On a fresh server, MODEL_LOCAL_ONLY must be false.")
