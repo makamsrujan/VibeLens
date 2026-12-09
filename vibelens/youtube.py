@@ -1,4 +1,5 @@
 """Official YouTube discovery, gRPC streamList, and opt-in REST list transport."""
+import os
 import re
 import threading
 from urllib.parse import urlparse, parse_qs
@@ -54,8 +55,9 @@ def rest_error(response):
     return YouTubeError(reason, transient=transient, ended=reason == "liveChatEnded")
 
 
-def grpc_error(error):
+def grpc_error(error, can_refresh=False):
     import grpc
+
     code = error.code()
     names = {
         grpc.StatusCode.FAILED_PRECONDITION: "Chat ended or disabled (gRPC cannot distinguish these)",
@@ -65,9 +67,13 @@ def grpc_error(error):
         grpc.StatusCode.INVALID_ARGUMENT: "Invalid request or continuation token",
         grpc.StatusCode.RESOURCE_EXHAUSTED: "Rate limit or quota exhausted; stopped to avoid repeated requests",
     }
-    return YouTubeError(names.get(code, f"Streaming failure: {code.name}"),
-        transient=code in (grpc.StatusCode.UNAVAILABLE, grpc.StatusCode.DEADLINE_EXCEEDED,
-                           grpc.StatusCode.INTERNAL))
+    transient_codes = [grpc.StatusCode.UNAVAILABLE, grpc.StatusCode.DEADLINE_EXCEEDED, grpc.StatusCode.INTERNAL]
+    if can_refresh:
+        transient_codes.append(grpc.StatusCode.UNAUTHENTICATED)
+    return YouTubeError(
+        names.get(code, f"Streaming failure: {code.name}"),
+        transient=code in transient_codes,
+    )
 
 
 def parse_items(items):
@@ -86,21 +92,55 @@ def parse_items(items):
 
 class YouTubeClient:
     def __init__(self, api_key="", oauth_token="", transport="stream", http=None):
-        if not api_key and not oauth_token:
+        refresh_token = os.getenv("YOUTUBE_REFRESH_TOKEN", "").strip()
+        client_id = os.getenv("YOUTUBE_CLIENT_ID", "").strip()
+        client_secret = os.getenv("YOUTUBE_CLIENT_SECRET", "").strip()
+        token_uri = os.getenv("YOUTUBE_TOKEN_URI", "https://oauth2.googleapis.com/token").strip()
+        has_refresh = bool(refresh_token and client_id and client_secret)
+
+        if not api_key and not oauth_token and not has_refresh:
             raise ValueError("Set YOUTUBE_API_KEY or YOUTUBE_OAUTH_TOKEN in .env")
         if transport not in ("stream", "poll"):
             raise ValueError("Unknown transport")
+
         self.api_key, self.oauth_token, self.transport = api_key, oauth_token, transport
+        self._creds = None
+        if not api_key and has_refresh:
+            from google.oauth2.credentials import Credentials
+
+            self._creds = Credentials(
+                token=None,
+                refresh_token=refresh_token,
+                token_uri=token_uri,
+                client_id=client_id,
+                client_secret=client_secret,
+                scopes=["https://www.googleapis.com/auth/youtube.readonly"],
+            )
+
         self.http = http or requests.Session()
         self._channel = None
         self._close_lock = threading.Lock()
         self.closed = False
 
+    def _active_bearer_token(self):
+        if self._creds is not None:
+            if not self._creds.valid:
+                from google.auth.transport.requests import Request
+
+                self._creds.refresh(Request())
+            return self._creds.token
+        return self.oauth_token
+
     def _get(self, resource, **params):
-        headers = {"Authorization": "Bearer " + self.oauth_token} if self.oauth_token else {"X-Goog-Api-Key": self.api_key}
+        bearer = self._active_bearer_token()
+        headers = {"Authorization": "Bearer " + bearer} if bearer else {"X-Goog-Api-Key": self.api_key}
         try:
-            response = self.http.get("https://www.googleapis.com/youtube/v3/" + resource,
-                                     params=params, headers=headers, timeout=(5, 15))
+            response = self.http.get(
+                "https://www.googleapis.com/youtube/v3/" + resource,
+                params=params,
+                headers=headers,
+                timeout=(5, 15),
+            )
         except requests.RequestException:
             raise YouTubeError("Network failure reaching YouTube", transient=True) from None
         if not response.ok:
@@ -120,15 +160,21 @@ class YouTubeClient:
         details = item.get("liveStreamingDetails", {})
         chat = details.get("activeLiveChatId")
         if not chat:
-            raise YouTubeError("No active chat: broadcast inactive, ended, chat disabled, or inaccessible",
-                               ended=bool(details.get("actualEndTime")))
+            raise YouTubeError(
+                "No active chat: broadcast inactive, ended, chat disabled, or inaccessible",
+                ended=bool(details.get("actualEndTime")),
+            )
         return vid, item.get("snippet", {}).get("title", vid), chat
 
     def responses(self, chat, token, stop):
         if self.transport == "poll":
             while not stop.is_set():
-                response = self._get("liveChat/messages", liveChatId=chat, part="id,snippet",
-                                     **({"pageToken": token} if token else {}))
+                response = self._get(
+                    "liveChat/messages",
+                    liveChatId=chat,
+                    part="id,snippet",
+                    **({"pageToken": token} if token else {}),
+                )
                 yield response
                 token = response.get("nextPageToken", token)
                 # Server minimum is mandatory. Missing interval: conservative five seconds.
@@ -136,21 +182,29 @@ class YouTubeClient:
                 if stop.wait(delay):
                     return
             return
+
         import grpc
         from google.protobuf.json_format import MessageToDict
         from .proto import stream_list_pb2 as pb, stream_list_pb2_grpc as rpc
-        channel = grpc.secure_channel("dns:///youtube.googleapis.com:443", grpc.ssl_channel_credentials(),
-            options=[("grpc.keepalive_time_ms", 60000), ("grpc.keepalive_timeout_ms", 20000)])
+
+        channel = grpc.secure_channel(
+            "dns:///youtube.googleapis.com:443",
+            grpc.ssl_channel_credentials(),
+            options=[("grpc.keepalive_time_ms", 60000), ("grpc.keepalive_timeout_ms", 20000)],
+        )
         with self._close_lock:
             if self.closed:
                 channel.close()
                 return
             self._channel = channel
-        metadata = (("authorization", "Bearer " + self.oauth_token),) if self.oauth_token else (("x-goog-api-key", self.api_key),)
+
+        bearer = self._active_bearer_token()
+        metadata = (("authorization", "Bearer " + bearer),) if bearer else (("x-goog-api-key", self.api_key),)
         try:
             stub = rpc.V3DataLiveChatMessageServiceStub(channel)
-            request = pb.LiveChatMessageListRequest(live_chat_id=chat, part=["id", "snippet"],
-                                                    page_token=token or "")
+            request = pb.LiveChatMessageListRequest(
+                live_chat_id=chat, part=["id", "snippet"], page_token=token or ""
+            )
             # A quiet stream stays open; keepalive detects broken peers without polling chat.
             for response in stub.StreamList(request, metadata=metadata):
                 data = MessageToDict(response)
@@ -162,7 +216,9 @@ class YouTubeClient:
                     return
         except grpc.RpcError as exc:
             if not stop.is_set():
-                raise grpc_error(exc) from None
+                if self._creds is not None and exc.code() == grpc.StatusCode.UNAUTHENTICATED:
+                    self._creds.expiry = None
+                raise grpc_error(exc, can_refresh=self._creds is not None) from None
         finally:
             channel.close()
             with self._close_lock:
@@ -173,8 +229,8 @@ class YouTubeClient:
             self.closed = True
             if self._channel:
                 self._channel.close()
-        # requests.Session.close() is called after collector exits to avoid concurrent mutation.
 
+    # requests.Session.close() is called after collector exits to avoid concurrent mutation.
     def dispose(self):
         self.http.close()
 
