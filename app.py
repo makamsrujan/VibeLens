@@ -25,7 +25,6 @@ import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 from vibelens.aggregation import overview, timeline, comparison
 from vibelens.domain import LABELS, EXCLUDED, TERMINAL, moment, stamp
-from vibelens.evaluation import evaluate
 from vibelens.runtime import Manager
 from vibelens.store import Store
 from vibelens.access import require_access
@@ -60,6 +59,7 @@ h3 {letter-spacing: -.025em; color: #20364f;}
 .vl-hero h1 {margin: 0 0 7px; padding: 0; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.12;}
 .vl-hero p {margin: 0; color: #4f6878; font-size: 1rem; line-height: 1.55;}
 .vl-brand {font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #59807a; margin-top: -.7rem;}
+@media (max-width: 1000px) {[data-testid="stMetricValue"] {font-size: 1.2rem;}}
 @media (max-width: 640px) {.block-container {padding-top: 1.25rem;} .vl-hero {padding: 22px 20px;}}
 </style>""", unsafe_allow_html=True)
 
@@ -94,7 +94,7 @@ with st.sidebar:
         st.warning("Cloud demo storage is temporary. Export sessions before leaving; restarts may erase them.")
         st.caption("Authorized operators share one collector and saved data. Signing out does not stop collection.")
     st.divider()
-    st.markdown("### Session studio")
+    st.markdown("### Start a session")
     mode = st.selectbox("Data source", ["Synthetic demonstration", "YouTube live"],
                         index=1 if initial_video else 0)
     value = st.text_input("Livestream URL or video ID", value=initial_video, placeholder="https://youtube.com/live/…", disabled=mode != "YouTube live")
@@ -132,6 +132,7 @@ with st.sidebar:
             st.info("Stopping; waiting for inference or the bounded network request to finish.")
         st.rerun()
     st.divider()
+    st.markdown("### Session history")
     sessions = store.sessions()
     ids = [s["id"] for s in sessions]
     titles = {s["id"]: f"{s['mode'].upper()} · {s['title']} · {s['started_at'][:16]} · {s['id'][:5]}" for s in sessions}
@@ -139,23 +140,24 @@ with st.sidebar:
         if st.session_state.get("selected") not in ids:
             st.session_state.selected = ids[0]
         sid = st.selectbox("Saved sessions", ids, format_func=titles.get, key="selected")
-        replay_speed = st.select_slider("Replay speed", [1, 5, 10, 30, 100], value=10)
         selected_session = store.session(sid)
-        if st.button("Replay saved session", width="stretch", disabled=active or selected_session["state"] not in TERMINAL):
-            try:
-                st.session_state.next_selection = manager.start_replay(sid, replay_speed)
+        with st.expander("Replay or delete session"):
+            replay_speed = st.select_slider("Replay speed", [1, 5, 10, 30, 100], value=10)
+            if st.button("Replay saved session", width="stretch", disabled=active or selected_session["state"] not in TERMINAL):
+                try:
+                    st.session_state.next_selection = manager.start_replay(sid, replay_speed)
+                    st.rerun()
+                except ValueError as exc:
+                    st.error(str(exc))
+            confirm_delete = st.checkbox("Confirm deletion of selected session")
+            if st.button("Delete local session", disabled=not confirm_delete or selected_session["state"] not in TERMINAL):
+                store.delete(sid)
+                st.session_state.pop("selected", None)
                 st.rerun()
-            except ValueError as exc:
-                st.error(str(exc))
-        confirm_delete = st.checkbox("Confirm deletion of selected session")
-        if st.button("Delete local session", disabled=not confirm_delete or selected_session["state"] not in TERMINAL):
-            store.delete(sid)
-            st.session_state.pop("selected", None)
-            st.rerun()
     else:
         sid = None
     st.divider()
-    st.caption("Local storage · UTC timestamps\n\nEnglish-focused model · No author profiles collected")
+    st.caption("Times are in UTC. Sentiment analysis is English-focused.")
 
 st.markdown("""<div class="vl-hero">
   <div class="eyebrow">YOUTUBE LIVE · SENTIMENT ANALYSIS</div>
@@ -200,17 +202,17 @@ def dashboard(session_id):
         st.info("REPLAY · Saved predictions through the same queue, storage, aggregation, and charts. Original publication times retained; no new model inference.")
     cols = st.columns(4)
     cols[0].metric("Session", session["state"].capitalize())
-    cols[1].metric("Connection", session["connection"].capitalize())
+    cols[1].metric("Connection", "Offline" if session["connection"] == "disconnected" else session["connection"].capitalize())
     pending = sum(r["status"] == "pending" for r in rows)
-    cols[2].metric("Processing backlog · messages", str(pending))
+    cols[2].metric("Backlog", str(pending))
     delays = [r["queue_delay_ms"] / 1000 for r in rows if r["queue_delay_ms"] is not None and r["status"] not in ("skipped", "failed")]
-    cols[3].metric("Median receipt → result", f"{pd.Series(delays).median():.2f}s" if delays else "—")
+    cols[3].metric("Processing delay", f"{pd.Series(delays).median():.2f}s" if delays else "—")
     if session["detail"]:
         (st.error if session["state"] == "error" else st.caption)(session["detail"])
     st.caption(f"Analysis clock: {stamp(now)[:19]} UTC · Last response: {session['last_response'] or 'none'} · Model: {session['model_id'] or 'waiting for inference'} · Revision: {session['revision'] or 'not loaded'}")
     if pending:
         st.warning("Processing is catching up. Recent sentiment and announcement windows may be incomplete.")
-    tabs = st.tabs(["Overview", "Comment inspector", "Broadcast moments", "Reference lab & export"])
+    tabs = st.tabs(["Overview", "Comments", "Key moments"])
     with tabs[0]:
         window = st.radio("Publication-time window", ["Last 60 seconds", "Last five minutes", "Whole session"], horizontal=True)
         duration = {"Last 60 seconds": 60, "Last five minutes": 300}.get(window)
@@ -220,11 +222,12 @@ def dashboard(session_id):
         metrics = st.columns(3)
         for col, label in zip(metrics, ("positive", "neutral", "negative")):
             percentage = summary["percentages"][label]
-            col.metric(label.capitalize(), "—" if percentage is None else f"{percentage:.1f}%",
-                       f"{summary['counts'][label]} of {summary['eligible']} eligible messages", delta_color="off")
-        st.caption("Denominator: status = classified only. Model scores are not sentiment intensity or guaranteed correctness.")
+            col.metric(label.capitalize(), "—" if percentage is None else f"{percentage:.1f}%")
+            col.caption(f"{summary['counts'][label]} of {summary['eligible']} eligible messages")
+        st.caption("Percentages include classified messages only. They describe chat messages, not the entire audience.")
         excluded = summary["excluded"]
-        st.write("Excluded in this window: " + " · ".join(f"{k.replace('_', ' ')}: {v}" for k, v in excluded.items()))
+        with st.expander("View messages excluded from sentiment percentages"):
+            st.write(" · ".join(f"{k.replace('_', ' ')}: {v}" for k, v in excluded.items()))
         if summary["eligible"] < 5:
             st.info("Small sample: fewer than five eligible comments. Treat these proportions cautiously.")
         st.markdown("### Sentiment across the broadcast")
@@ -259,6 +262,8 @@ def dashboard(session_id):
             if end_to_end:
                 st.caption(f"Median publication → result delay: {pd.Series(end_to_end).median():.2f}s (includes platform delivery and any initial history).")
     with tabs[1]:
+        st.markdown("### Explore the conversation")
+        st.caption("Filter the most recent messages and inspect their model scores and processing status.")
         a, b = st.columns(2)
         labels = a.multiselect("Predicted sentiment", list(LABELS), default=list(LABELS))
         statuses = b.multiselect("Processing status", ["classified", *EXCLUDED], default=["classified", *EXCLUDED])
@@ -269,6 +274,8 @@ def dashboard(session_id):
         st.dataframe(pd.DataFrame(inspection), hide_index=True, width="stretch")
         st.caption("Showing up to 200 recent matching messages. Full data available in the JSON export. Scores are uncalibrated model outputs.")
     with tabs[2]:
+        st.markdown("### Compare a key moment")
+        st.caption("Mark an event during a session to compare the comments before and after it.")
         with st.form("marker-form", clear_on_submit=True):
             marker_label = st.text_input("Announcement or event label", max_chars=100, placeholder="New feature announced")
             if st.form_submit_button("Mark this moment", disabled=ended):
@@ -295,36 +302,9 @@ def dashboard(session_id):
             if result["state"] == "ready":
                 delta = result["after"]["percentages"]["positive"] - result["before"]["percentages"]["positive"]
                 st.write(f"Positive share changed by {delta:+.1f} percentage points in these observed comments.")
-    with tabs[3]:
-        st.markdown("### Human reference labels")
-        st.write("Label expressed comment sentiment independently. Use development data to choose thresholds; reserve the test split before tuning. This interface stores labels; it cannot enforce an independent annotation process.")
-        candidates = [r for r in rows if r["text"].strip()]
-        if candidates:
-            by_id = {r["message_id"]: r for r in candidates}
-            mid = st.selectbox("Comment to annotate", list(by_id), format_func=lambda k: f"{k[:18]} · {by_id[k]['text'][:85]}")
-            st.write(by_id[mid]["text"])
-            reference = st.selectbox("Human reference label", ["positive", "neutral", "negative"])
-            split = st.selectbox("Dataset split", ["test", "dev"])
-            if st.button("Save reference label"):
-                store.label(session_id, mid, reference, split)
-                st.rerun()
-        evaluation = evaluate(rows)
-        if evaluation["report"]:
-            st.dataframe(pd.DataFrame(evaluation["report"]).T, width="stretch")
-            st.write("Confusion matrix · rows: human reference; columns: prediction")
-            st.dataframe(pd.DataFrame(evaluation["confusion_matrix"], index=LABELS, columns=LABELS), width="stretch")
-        else:
-            st.info("No eligible held-out reference-labelled comments to evaluate. No accuracy claim is available.")
-        st.caption(f"Test labels: {evaluation['labelled']} · Evaluated: {evaluation['evaluated']} · Exclusions: {evaluation['excluded']}. Uncertain and unsupported comments are excluded from class metrics; coverage is reported separately.")
-        if evaluation["coverage"] is not None:
-            st.write(f"Evaluation coverage: {evaluation['coverage']:.1%}")
-        if session["mode"] != "live":
-            st.warning("Synthetic/replay metrics are a workflow demonstration; they do not establish accuracy on live YouTube chat.")
-        st.download_button("Export complete session · JSON", json.dumps(store.export(session_id), indent=2, ensure_ascii=False),
-                           file_name=f"vibelens-{session_id[:8]}.json", mime="application/json")
-        st.download_button("Export test evaluation · JSON", json.dumps(evaluation, indent=2),
-                           file_name=f"evaluation-{session_id[:8]}.json", mime="application/json")
     st.divider()
+    st.download_button("Download session data · JSON", json.dumps(store.export(session_id), indent=2, ensure_ascii=False),
+                       file_name=f"vibelens-{session_id[:8]}.json", mime="application/json")
     st.caption("Sentiment expressed in comments ≠ sentiment toward a particular person or announcement. This model cannot establish truth or infer all viewers’ feelings. Short-text language detection and mixed-language screening can be wrong.")
 
 
