@@ -10,7 +10,7 @@ load_dotenv()
 import streamlit as st
 from streamlit.errors import StreamlitSecretNotFoundError
 from vibelens.config import configure
-from vibelens.youtube import YouTubeError
+from vibelens.youtube import YouTubeError, video_id
 
 try:
     cloud_mode = configure(st.secrets)
@@ -34,13 +34,33 @@ st.set_page_config(page_title="VibeLens · Live chat sentiment", page_icon="◉"
 # Gate access before opening SQLite or creating any collector/model manager.
 require_access(st, cloud_mode, os.getenv("APP_PASSWORD", ""))
 st.markdown("""<style>
-.block-container {padding-top:2rem;max-width:1450px}
-[data-testid="stMetric"] {background:white;border:1px solid #DCE5E5;border-radius:12px;padding:16px}
-[data-testid="stMetricValue"] {font-size:26px}
-h1 {letter-spacing:-1.5px} h3 {letter-spacing:-.4px}
-.eyebrow {font:600 12px sans-serif;letter-spacing:2px;color:#196B5A}
-.mode {border:1px solid #AECAC3;background:#E9F4F0;padding:9px 14px;border-radius:8px;
-font:600 13px sans-serif;color:#164F43;margin-bottom:18px}
+.stApp {background: #f6f8fb; color: #1d2d42;}
+.block-container {padding-top: 2.3rem; max-width: 1400px;}
+[data-testid="stSidebar"] {background: #edf2f7; border-right: 1px solid #dce5ee;}
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {gap: .8rem;}
+[data-testid="stSidebar"] h2 {font-size: 1.55rem; letter-spacing: -.05em; color: #172b42;}
+[data-testid="stSidebar"] h3 {font-size: 1.08rem; color: #263e59;}
+[data-testid="stMetric"] {background: #fff; border: 1px solid #e2e9f0; border-radius: 16px;
+  padding: 18px 20px; box-shadow: 0 5px 22px rgba(32, 55, 78, .045);}
+[data-testid="stMetricLabel"] {color: #64748b; font-size: .84rem;}
+[data-testid="stMetricValue"] {color: #192f49; font-size: 1.65rem; font-weight: 650;}
+[data-testid="stButton"] button, [data-testid="stDownloadButton"] button {border-radius: 10px; font-weight: 600;}
+[data-testid="stBaseButton-primary"] {background: #176b65; border-color: #176b65;}
+[data-testid="stBaseButton-primary"]:hover {background: #12554f; border-color: #12554f;}
+[data-testid="stTabs"] [role="tablist"] {gap: 1.1rem; border-bottom: 1px solid #dce5ee;}
+[data-testid="stTabs"] [role="tab"] {height: 3rem; color: #52677d; font-weight: 600;}
+[data-testid="stTabs"] [aria-selected="true"] {color: #176b65;}
+h1 {letter-spacing: -.045em; color: #152a42;}
+h3 {letter-spacing: -.025em; color: #20364f;}
+.eyebrow {font: 700 11px sans-serif; letter-spacing: 2px; color: #167268; margin-bottom: .6rem;}
+.mode {border: 1px solid #bde4d9; background: #e7f5ef; color: #176254;
+  border-radius: 9px; padding: 9px 14px; font: 700 11px sans-serif; letter-spacing: .08em; margin-bottom: 18px;}
+.vl-hero {background: linear-gradient(115deg, #e3f3ef 0%, #eef4fb 70%, #e6eef9 100%);
+  border: 1px solid #d4e9e5; border-radius: 20px; padding: 28px 30px; margin-bottom: 1.2rem;}
+.vl-hero h1 {margin: 0 0 7px; padding: 0; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.12;}
+.vl-hero p {margin: 0; color: #4f6878; font-size: 1rem; line-height: 1.55;}
+.vl-brand {font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #59807a; margin-top: -.7rem;}
+@media (max-width: 640px) {.block-container {padding-top: 1.25rem;} .vl-hero {padding: 22px 20px;}}
 </style>""", unsafe_allow_html=True)
 
 
@@ -58,9 +78,15 @@ store = manager.store
 if "next_selection" in st.session_state:
     st.session_state.selected = st.session_state.pop("next_selection")
 
+# A valid extension link initializes the existing widgets; it never starts collection.
+try:
+    initial_video = video_id(st.query_params.get("video", ""))
+except ValueError:
+    initial_video = ""
+
 with st.sidebar:
     st.markdown("## ◉ VibeLens")
-    st.caption("LISTEN TO THE CONVERSATION")
+    st.markdown('<div class="vl-brand">LIVE CHAT INTELLIGENCE</div>', unsafe_allow_html=True)
     if os.getenv("APP_PASSWORD") and st.button("Sign out"):
         st.session_state.pop("_operator_access", None)
         st.rerun()
@@ -69,8 +95,9 @@ with st.sidebar:
         st.caption("Authorized operators share one collector and saved data. Signing out does not stop collection.")
     st.divider()
     st.markdown("### Session studio")
-    mode = st.selectbox("Data source", ["Synthetic demonstration", "YouTube live"])
-    value = st.text_input("Livestream URL or video ID", placeholder="https://youtube.com/live/…", disabled=mode != "YouTube live")
+    mode = st.selectbox("Data source", ["Synthetic demonstration", "YouTube live"],
+                        index=1 if initial_video else 0)
+    value = st.text_input("Livestream URL or video ID", value=initial_video, placeholder="https://youtube.com/live/…", disabled=mode != "YouTube live")
     transport = "stream"
     real_model = False
     speed = 10
@@ -130,9 +157,11 @@ with st.sidebar:
     st.divider()
     st.caption("Local storage · UTC timestamps\n\nEnglish-focused model · No author profiles collected")
 
-st.markdown('<div class="eyebrow">REAL-TIME SOCIAL MEDIA SENTIMENT ANALYSIS</div>', unsafe_allow_html=True)
-st.title("The pulse of your live chat.")
-st.caption("Follow sentiment expressed in messages. Compare moments. Keep the evidence.")
+st.markdown("""<div class="vl-hero">
+  <div class="eyebrow">YOUTUBE LIVE · SENTIMENT ANALYSIS</div>
+  <h1>The pulse of your live chat.</h1>
+  <p>Understand the conversation as it unfolds. Track sentiment, explore comments, and revisit key moments.</p>
+</div>""", unsafe_allow_html=True)
 
 if sid is None:
     st.info("Start a synthetic demonstration from the sidebar, or connect an active YouTube broadcast.")
