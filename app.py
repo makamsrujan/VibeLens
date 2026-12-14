@@ -207,7 +207,7 @@ def dashboard(session_id):
     cols[2].metric("Backlog", str(pending))
     delays = [r["queue_delay_ms"] / 1000 for r in rows if r["queue_delay_ms"] is not None and r["status"] not in ("skipped", "failed")]
     cols[3].metric("Processing delay", f"{pd.Series(delays).median():.2f}s" if delays else "—")
-    if session["detail"]:
+    if session["detail"] and (not ended or session["state"] == "error"):
         (st.error if session["state"] == "error" else st.caption)(session["detail"])
     st.caption(f"Analysis clock: {stamp(now)[:19]} UTC · Last response: {session['last_response'] or 'none'} · Model: {session['model_id'] or 'waiting for inference'} · Revision: {session['revision'] or 'not loaded'}")
     if pending:
